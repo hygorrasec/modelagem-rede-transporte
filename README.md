@@ -1,153 +1,71 @@
- # Projeto de Modelagem de Rede de Transporte
- 
-## Informações Acadêmicas
+﻿# Simulador de Rede de Transporte (GUI)
 
-**Participantes do grupo:**
-- Daniel Monteiro
-- Fábio Correia
-- Hygor Rasec
-- Jeanderson Carvalho
+Aplicacao grafica em Tkinter para modelar uma rede de transporte, calcular rotas minimas, remover arestas interativamente e exportar o que esta sendo exibido para CSV ou TXT. A UI substitui qualquer saida no terminal e concentra toda a experiencia em uma janela unica.
 
-**Professor:** Márcio Garrido  
-**Curso:** Engenharia de Software Campus Maricá - 8º Período
-**Disciplinas:** Complexidade de Algoritmos; Engenharia de Software Contínua e Experimental
+## Visao geral
 
-Este projeto modela uma rede de transporte entre diferentes pontos (por exemplo, **Centro**, **Itaipuaçu**, **Ponta Negra**, **Cova da Onça** e **Ubatiba**) usando grafos direcionados.  
-Com o grafo, o código calcula rotas mais curtas, simula falhas em estradas e avalia a robustez da rede.
+- Criacao de grafos direcionados com pesos aleatorios configuraveis.
+- Selecionar origem/destino, calcular o caminho minimo (Dijkstra) e destacar visualmente o trajeto.
+- Remover arestas clicando no grafo, com recalculo automatico do melhor caminho.
+- Painel lateral com resumo da rota e tabela de arestas (ativas e removidas).
+- Exportacao dos dados visiveis (rota, custos, arestas, historico de remocao) para CSV ou TXT formatado.
 
-Os principais arquivos são:
-- `main.py`: fluxo principal de execução, cálculo da rota mais curta, simulação de falha e análise de impacto.
-- `grafo.py`: criação do grafo, definição de custos aleatórios e visualização da rede com destaque para rotas.
-- `config.py`: parâmetros de configuração (origem, destino, posições dos nós e rotas).
-- `analise.py`: funções auxiliares de análise de caminhos e robustez.
-- `simulacao.py`: simulação de falhas aleatórias em estradas da rede.
-- `utils.py`: função de visualização de grafos em uma forma mais genérica.
+## Requisitos
 
----
+- Python 3.8 ou superior.
+- Bibliotecas: `networkx`, `matplotlib`, `tkinter` (vem com CPython). Listei tudo em `requirements.txt`.
 
-## 1. Pré‑requisitos
+## Instalacao rapida
 
-- **Python 3.8+** instalado (recomendado)
-- Acesso ao terminal/PowerShell
-
----
-
-## 2. Criando o ambiente virtual
-
-É recomendado usar um ambiente virtual para isolar as dependências do projeto.
-
-No **Windows (PowerShell)**, dentro da pasta do projeto, execute:
-
-```powershell
+```bash
 python -m venv venv
-
-# Ativar o ambiente virtual
-./venv/Scripts/Activate.ps1
-```
-
-No **Linux/macOS** (caso utilize em outro ambiente), dentro da pasta do projeto:
-
-```bash
-python3 -m venv venv
-source .venv/bin/activate
-```
-
-Se a ativação funcionar, o nome do ambiente (geralmente `.venv`) aparecerá no início da linha do terminal.
-
----
-
-## 3. Dependências (bibliotecas necessárias)
-
-Analisando os arquivos do projeto, são usadas as seguintes bibliotecas externas:
-
-- `networkx` – para criar e manipular grafos, calcular caminhos mínimos, etc.
-- `matplotlib` – para gerar gráficos e visualizar o grafo da rede.
-
-```text
-pip install networkx matplotlib
-```
-
-Existem também módulos da biblioteca padrão do Python (como `random`, `copy`, etc.), que não precisam ser instalados.
-
----
-
-## 4. Criando o arquivo `requirements.txt`
-
-Depois de ativar o ambiente virtual, crie um arquivo chamado `requirements.txt` na raiz do projeto com o seguinte conteúdo:
-
-```text
-pip freeze > requirements.txt
-```
-
----
-
-## 5. Instalando as bibliotecas do projeto
-
-Com o ambiente virtual **ativado** e o arquivo `requirements.txt` criado, instale as dependências:
-
-```bash
+./venv/Scripts/Activate.ps1    # Windows/PowerShell
+# ou source venv/bin/activate  # Linux/macOS
 pip install -r requirements.txt
 ```
 
-Isso instalará `networkx` e `matplotlib` na versão mais recente disponível.
-
-Se quiser conferir o que foi instalado:
-
-```bash
-pip list
-```
-
----
-
-## 6. Executando o projeto
-
-Com o ambiente virtual ativado e as bibliotecas instaladas:
+## Como executar
 
 ```bash
 python main.py
 ```
 
-O programa irá:
-- Criar a rede de transporte com custos aleatórios nas rotas.
-- Exibir a rede original em uma janela gráfica.
-- Calcular a rota mais curta entre a origem (`ORIGEM`) e o destino (`DESTINO`) definidos em `config.py`.
-- Simular uma falha em uma estrada do caminho encontrado.
-- Calcular uma rota alternativa, se existir, e exibir o impacto dessa falha.
+A janela abre com um canvas de grafo a esquerda e controles/tabelas a direita.
 
----
+1) Clique em **Gerar rede** para criar um novo grafo com custos aleatorios.  
+2) Escolha **Origem** e **Destino** e clique em **Calcular rota**.  
+3) Clique em qualquer aresta do grafo para remove-la e ver o impacto; o caminho minimo e recalculado automaticamente.  
+4) Use **Exportar dados** para salvar o que esta na tela (CSV ou TXT com cabecalhos e separacoes).  
+5) Use **Resetar** para voltar ao estado original desta execucao.
 
-## 7. Ajustando configurações
+## Exportacao
 
-Você pode personalizar o comportamento do modelo editando:
+- CSV: inclui cabecalho, resumo da rota e tabela de arestas (origem, destino, custo, status). Separador `;`.
+- TXT: inclui titulo, data/hora, resumo de rota, tabela alinhada de arestas e historico de remocoes.
+- A escolha do formato e feita pela extensao do arquivo digitada no dialogo de salvar.
 
-- `config.py`:
-  - `ORIGEM` e `DESTINO`: mudam o ponto de partida e chegada da rota.
-  - `POSICOES_FIXAS`: ajusta a posição dos nós no gráfico.
-  - `ROTAS_SEM_CUSTO`: altera as conexões existentes na rede.
-- `grafo.py`:
-  - Faixa de custos gerados (atualmente entre 10 e 50).
-  - Estilo do gráfico e cores.
+## Manutencao e pontos de extensao
 
-Depois de qualquer alteração, basta executar novamente:
+- `config.py`: posicoes fixas dos nos (`POSICOES_FIXAS`), rotas iniciais (`ROTAS_SEM_CUSTO`), faixa de custos (`CUSTO_MINIMO`/`CUSTO_MAXIMO`) e unidade (`UNIDADE_CUSTO`).  
+- `grafo.py`: regra de negocio (`RedeTransporte`), calculo de caminho minimo (`Caminho`) e desenho do grafo embutido (`mostrar_grafo`).  
+- `main.py`: interface Tkinter, orquestracao de eventos, atualizacao de tabelas, barra de status e exportacao.  
+- `exportacao.py`: escrita em CSV/TXT com cabecalhos, separacoes e padronizacao visual.  
+- `analise.py` / `simulacao.py` / `utils.py`: utilitarios de apoio para analises e experimentos, sem efeitos colaterais no terminal.
 
-```bash
-python main.py
-```
+### Estilo e UX
 
----
+- Tema escuro consistente, tipografia Segoe UI, Treeview customizada, instrucoes inline.
+- Todas as mensagens sao exibidas na propria janela; nao ha logs no terminal.
+- O canvas do matplotlib e embutido na UI, evitando janelas soltas.
 
-## 8. Dicas adicionais
+## Como o codigo esta organizado
 
-- Se você tiver problemas de permissão ao ativar o ambiente virtual no PowerShell, pode ser necessário ajustar a política de execução:
+- Logica separada de interface: a UI consome o modelo `RedeTransporte` e decide como exibir.  
+- Sem `print`: qualquer feedback vai para a barra de status ou widgets.  
+- Docstrings e comentarios pontuais explicam a intencao de cada funcao e bloco relevante.
 
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
-```
+## Dicas para evolucao
 
-Execute o comando como administrador, se necessário, e depois tente ativar o ambiente novamente.
-
-- Para desativar o ambiente virtual:
-
-```bash
-deactivate
-```
+- Adicionar cenarios de simulacao automatica reutilizando `simulacao.simular_falha_aleatoria`.
+- Salvar/abrir topologias (serializar pesos/arestas) em JSON para reuso de redes.
+- Trocar o layout de posicoes fixas por um layout automatico quando novos nos forem adicionados.
